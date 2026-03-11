@@ -1,0 +1,12 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: workload-scaledobject
+spec:
+  scaleTargetRef:
+    name: nginx
+  triggers:
+  - type: kubernetes-workload
+    metadata:
+      podSelector: 'app=redis'
+      value: '0.5'

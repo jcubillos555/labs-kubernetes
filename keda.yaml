@@ -1,0 +1,15 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: cpu-scaledobject
+  namespace: default
+spec:
+  maxReplicaCount: 5
+  minReplicaCount: 1
+  scaleTargetRef: #scaletargerref is deployment name in the same namepsace
+    name: php-apache
+  triggers:
+    - type: cpu
+      metricType: Utilization # Allowed types are 'Utilization' or 'AverageValue'
+      metadata:
+        value: "50"

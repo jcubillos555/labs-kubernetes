@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: task-count
+  namespace: keda
+data:
+  count: "42"
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: task-scaler
+  namespace: keda
+spec:
+  scaleTargetRef:
+    name: worker-deployment
+  triggers:
+    - type: kubernetes-resource
+      metadata:
+        resourceKind: "ConfigMap"
+        resourceName: "task-count"
+        key: "count"
+        format: "number"
+        valueType: "float64"
+        targetValue: "50"
+        activationTargetValue: "10"
